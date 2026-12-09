@@ -366,6 +366,15 @@
       link.append(symbol, document.createTextNode(resourceLabels[key]));
       nav.append(link);
     });
+    const home = document.createElement('a');
+    home.href = `#g${grade}`;
+    home.setAttribute('aria-label', `Grade ${grade} course overview home`);
+    const homeIcon = document.createElement('span');
+    homeIcon.className = 'material-symbols-outlined';
+    homeIcon.setAttribute('aria-hidden', 'true');
+    homeIcon.textContent = 'home';
+    home.append(homeIcon, document.createTextNode('Home'));
+    nav.prepend(home);
     return nav;
   }
 
