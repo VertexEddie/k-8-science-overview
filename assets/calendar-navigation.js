@@ -373,6 +373,7 @@
     });
     const home = document.createElement('a');
     home.href = `#g${grade}`;
+    home.className = 'course-home-link';
     home.setAttribute('aria-label', `Grade ${grade} course overview home`);
     const homeIcon = document.createElement('span');
     homeIcon.className = 'material-symbols-outlined';
@@ -393,7 +394,7 @@
     groups.className = 'quarter-disclosures module-quarter-disclosures';
     const heading = document.createElement('span');
     heading.className = 'nav-section';
-    heading.textContent = 'Course modules';
+    heading.textContent = 'Jump to quarter';
     groups.append(heading);
     ['1','2','3','4'].forEach(quarter => {
       const quarterRows = rows.filter(row => row.classList.contains(`q${quarter}`));
@@ -463,12 +464,39 @@
     const sidebar = main?.querySelector('.schedule-nav');
     const content = main?.querySelector('.calendar-content');
     if (!main || !sidebar || !content) return;
+    installScheduleResponsiveStyles();
     const route = readScheduleRoute();
     const activeNavKey = `${route.grade}:${route.view}`;
     if (sidebar.dataset.workspaceKey !== activeNavKey) {
-      sidebar.replaceChildren(makeScheduleGradePicker(route.grade), makeScheduleResourceNav(route.grade, route.view));
+      const gradePicker = makeScheduleGradePicker(route.grade);
+      const resourceNav = makeScheduleResourceNav(route.grade, route.view);
       const moduleNav = makeScheduleModuleNav(main, route.grade);
-      if (moduleNav) sidebar.append(moduleNav);
+      const panel = document.createElement('div');
+      panel.className = 'schedule-mobile-nav-panel';
+      panel.id = 'schedule-mobile-navigation-' + route.grade;
+      panel.append(gradePicker, resourceNav);
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'schedule-mobile-nav-toggle';
+      toggle.setAttribute('aria-controls', panel.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open grade and resource menu');
+      const icon = document.createElement('span');
+      icon.className = 'schedule-mobile-nav-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      for (let index = 0; index < 3; index += 1) {
+        const line = document.createElement('span');
+        line.className = 'schedule-mobile-nav-line';
+        icon.append(line);
+      }
+      toggle.append(icon);
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        sidebar.classList.toggle('mobile-nav-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close grade and resource menu' : 'Open grade and resource menu');
+      });
+      sidebar.replaceChildren(toggle, panel, ...(moduleNav ? [moduleNav] : []));
       sidebar.dataset.workspaceKey = activeNavKey;
     }
     main.querySelector('.schedule-masthead .grade-resources')?.remove();
@@ -546,13 +574,28 @@
 
   function installScheduleDefaults() {
     const main = document.querySelector('.all-schedule-layout');
-    if (!main || readScheduleRoute().view !== 'schedule') return;
+    if (!main) return;
+    if (!window.location.hash.startsWith('#all-grades-calendar')) {
+      main.dataset.defaultGradeFocusApplied = '';
+      return;
+    }
+    const route = readScheduleRoute();
+    if (route.view !== 'schedule') {
+      main.dataset.defaultGradeFocusApplied = '';
+      return;
+    }
     const switcher = main.querySelector('.schedule-switcher');
-    if (switcher && main.dataset.defaultGradeViewApplied !== 'true') {
-      const allGrades = [...switcher.querySelectorAll('button')].find(button => button.textContent.trim().toLowerCase() === 'all grades');
-      if (!allGrades) return;
-      if (allGrades.getAttribute('aria-pressed') !== 'true') allGrades.click();
-      main.dataset.defaultGradeViewApplied = 'true';
+    if (switcher) {
+      const label = switcher.querySelector(':scope > span');
+      if (label) label.textContent = 'Calendar focus';
+      switcher.setAttribute('role', 'group');
+      switcher.setAttribute('aria-label', 'Calendar focus by grade');
+      if (main.dataset.defaultGradeFocusApplied !== route.grade) {
+        const gradeButton = [...switcher.querySelectorAll('button')].find(button => button.textContent.trim().toLowerCase() === 'grade ' + route.grade);
+        if (!gradeButton) return;
+        if (gradeButton.getAttribute('aria-pressed') !== 'true') gradeButton.click();
+        main.dataset.defaultGradeFocusApplied = route.grade;
+      }
     }
     const calendar = main.querySelector('.schedule-days.real-calendar');
     const today = calendar?.querySelector('.schedule-day.is-current');
@@ -564,6 +607,61 @@
       calendar.scrollTop = Math.max(0, top);
       calendar.dataset.currentDatePositioned = 'true';
     }));
+  }
+
+  function installScheduleResponsiveStyles() {
+    if (document.getElementById('schedule-responsive-polish-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'schedule-responsive-polish-styles';
+    style.textContent = [
+      '.schedule-nav .schedule-mobile-nav-panel { display: contents; }',
+      '.schedule-nav .schedule-mobile-nav-toggle { display: none; align-items: center; justify-content: center; width: 2.8rem; height: 2.55rem; padding: .48rem; border: 1px solid #587289; border-radius: .45rem; color: #fffdf6; background: #17324f; cursor: pointer; }',
+      '.schedule-nav .schedule-mobile-nav-toggle:hover, .schedule-nav .schedule-mobile-nav-toggle:focus-visible { border-color: #ffd05b; color: #10243d; background: #ffd05b; outline: 2px solid #ffd05b; outline-offset: 2px; }',
+      '.schedule-nav .schedule-mobile-nav-icon { display: flex; width: 1.2rem; flex-direction: column; gap: .24rem; }',
+      '.schedule-nav .schedule-mobile-nav-line { display: block; width: 100%; height: 2px; border-radius: 99px; background: currentColor; }',
+      '@media (max-width: 900px) {',
+      '  .all-schedule-layout .schedule-nav { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: .5rem !important; }',
+      '  .schedule-nav .schedule-mobile-nav-toggle { display: flex; align-self: flex-end; }',
+      '  .schedule-nav .schedule-mobile-nav-panel { display: none; width: 100%; grid-template-columns: minmax(10rem, .85fr) minmax(0, 1fr); align-items: start; gap: .55rem; }',
+      '  .schedule-nav.mobile-nav-open .schedule-mobile-nav-panel { display: grid; }',
+      '  .schedule-nav.mobile-nav-open .schedule-mobile-nav-panel .grade-picker { grid-column: 1; grid-row: 1; }',
+      '  .schedule-nav.mobile-nav-open .schedule-mobile-nav-panel .grade-resources { display: grid; grid-column: 2; grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; padding: 0; border: 0; }',
+      '  .schedule-nav .schedule-mobile-nav-panel .grade-resources .course-home-link { grid-column: 1 / -1; }',
+      '  .schedule-nav .module-quarter-disclosures { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }',
+      '  .schedule-nav .module-quarter-disclosures > .nav-section { grid-column: 1 / -1; }',
+      '  .schedule-nav .module-quarter-disclosures .quarter-disclosure.is-open { grid-column: 1 / -1; }',
+      '  .schedule-nav .module-quarter-disclosures .quarter-toggle { min-width: 0; min-height: 2.35rem; justify-content: center; padding-inline: .35rem; font-size: .75rem; }',
+      '  .schedule-nav .module-quarter-disclosures .quarter-toggle .quarter-chevron { margin-left: .2rem; }',
+      '  .schedule-masthead { grid-template-columns: minmax(0, 1fr) auto !important; align-items: center; gap: .35rem .6rem; padding: .5rem clamp(.6rem, 2vw, 1rem); }',
+      '  .schedule-masthead h1 { grid-column: 1; grid-row: 1; font-size: clamp(1.2rem, 2.4vw, 1.55rem); }',
+      '  .schedule-masthead .schedule-switcher { grid-column: 2; grid-row: 1; flex-wrap: wrap; justify-content: flex-end; gap: .2rem; margin: 0; }',
+      '  .schedule-masthead .schedule-switcher > span { font-size: .7rem; }',
+      '  .schedule-masthead .schedule-switcher button { padding: .3rem .42rem; font-size: .64rem; }',
+      '  .schedule-status-row { gap: .45rem; }',
+      '  .schedule-status-row .today-tracker { padding: .48rem .7rem; }',
+      '  .selected-day-status { padding: .48rem .65rem; }',
+      '  .schedule-timeline { margin: .65rem auto; padding: .7rem; gap: .55rem; }',
+      '  .schedule-day { min-height: 5.4rem; padding: .38rem; }',
+      '  .schedule-day span { font-size: .62rem !important; line-height: 1.15; }',
+      '  .schedule-day time { font-size: .68rem; }',
+      '}',
+      '@media (max-width: 620px) {',
+      '  .schedule-nav .schedule-mobile-nav-panel { grid-template-columns: minmax(0, 1fr); }',
+      '  .schedule-nav.mobile-nav-open .schedule-mobile-nav-panel .grade-picker, .schedule-nav.mobile-nav-open .schedule-mobile-nav-panel .grade-resources { grid-column: 1; grid-row: auto; }',
+      '  .schedule-nav .module-quarter-disclosures { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }',
+      '  .schedule-nav .module-quarter-disclosures .quarter-toggle { justify-content: space-between; }',
+      '  .schedule-masthead { grid-template-columns: minmax(0, 1fr) !important; }',
+      '  .schedule-masthead h1, .schedule-masthead .schedule-switcher { grid-column: 1; grid-row: auto; }',
+      '  .schedule-masthead .schedule-switcher { justify-content: flex-start; }',
+      '  .schedule-masthead .schedule-switcher button { padding: .28rem .38rem; font-size: .62rem; }',
+      '  .schedule-status-row { flex-wrap: wrap; }',
+      '  .schedule-status-row .today-tracker, .schedule-status-row .selected-day-status { flex: 1 1 100%; min-width: 0; }',
+      '  .schedule-day { min-height: 4.8rem; padding: .32rem; }',
+      '  .schedule-day span { font-size: .56rem !important; }',
+      '}',
+      '.schedule-day.is-past { opacity: 1 !important; filter: none !important; }'
+    ].join('\n');
+    document.head.append(style);
   }
 
   function installCompactCourseNavigation() {
@@ -634,7 +732,7 @@
         border-radius: 99px;
         background: currentColor;
       }
-      @media (max-width: 760px) {
+      @media (max-width: 900px) {
         .course-nav {
           display: flex !important;
           flex-direction: column !important;
