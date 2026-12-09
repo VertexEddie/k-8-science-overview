@@ -317,7 +317,7 @@
       const label = link.textContent.trim().toLowerCase();
       const view = label.includes('development schedule') ? 'schedule' : label.includes('pacing guide') ? 'pacing' : label.includes('schoology directory') ? 'directory' : label.includes('reteach') ? 'reteach' : null;
       if (!view) return;
-      link.href = scheduleResourceHref(view === 'schedule' ? '7' : grade, view);
+      link.href = scheduleResourceHref(grade, view);
       link.removeAttribute('target');
       link.removeAttribute('rel');
       link.classList.remove('is-active');
