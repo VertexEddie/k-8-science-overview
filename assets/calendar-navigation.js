@@ -271,6 +271,7 @@
       sidebar.querySelector('.module-quarter-disclosures')?.closest('.course-nav-links')?.remove();
       sidebar.dataset.moduleJumpRemoved = 'true';
     }
+    installMobileCourseMenu(main);
     const masthead = content.querySelector(':scope > .masthead');
     const resources = masthead?.querySelector('.grade-resources');
     let filterMenu = masthead?.querySelector('.g6-filter-menu');
@@ -598,21 +599,123 @@
           font-size: .72rem !important;
         }
       }
-      @media (max-width: 560px) {
+      .course-nav-panel {
+        display: contents;
+      }
+      .course-nav .mobile-nav-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 2.8rem;
+        height: 2.55rem;
+        padding: .48rem;
+        border: 1px solid #587289;
+        border-radius: .45rem;
+        color: #fffdf6;
+        background: #17324f;
+        cursor: pointer;
+      }
+      .course-nav .mobile-nav-toggle:hover,
+      .course-nav .mobile-nav-toggle:focus-visible {
+        border-color: #ffd05b;
+        color: #10243d;
+        background: #ffd05b;
+      }
+      .course-nav .mobile-nav-icon {
+        display: flex;
+        width: 1.2rem;
+        flex-direction: column;
+        gap: .24rem;
+      }
+      .course-nav .mobile-nav-line {
+        display: block;
+        width: 100%;
+        height: 2px;
+        border-radius: 99px;
+        background: currentColor;
+      }
+      @media (max-width: 760px) {
         .course-nav {
-          grid-template-columns: minmax(0, 1fr) !important;
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: stretch !important;
+          gap: .35rem !important;
+          padding: .55rem .75rem !important;
         }
-        .course-nav > .grade-picker,
-        .course-nav > .grade-resources {
-          grid-column: 1 !important;
+        .course-nav .mobile-nav-toggle {
+          display: flex;
+          align-self: flex-end;
+        }
+        .course-nav .course-nav-panel {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          gap: .6rem;
+        }
+        .course-nav.mobile-nav-open .course-nav-panel {
+          display: flex;
+        }
+        .course-nav-panel .grade-picker {
+          grid-column: auto !important;
           grid-row: auto !important;
+          width: 100%;
         }
-        .course-nav > .grade-resources {
+        .course-nav-panel .grade-resources {
+          display: grid !important;
           grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          grid-column: auto !important;
+          grid-row: auto !important;
+          gap: .35rem !important;
+          width: 100%;
+          margin: 0 !important;
+        }
+        .course-nav-panel .grade-resources a {
+          min-width: 0 !important;
+          min-height: 2.1rem !important;
+          padding: .4rem .45rem !important;
+          font-size: .72rem !important;
         }
       }
     `;
     document.head.append(style);
+  }
+
+  function installMobileCourseMenu(main) {
+    const sidebar = main.querySelector('.course-nav');
+    if (!sidebar || sidebar.dataset.mobileNavInstalled === 'true') return;
+    const gradePicker = sidebar.querySelector(':scope > .grade-picker');
+    const resources = sidebar.querySelector(':scope > .grade-resources');
+    if (!gradePicker || !resources) return;
+
+    const panel = document.createElement('div');
+    panel.className = 'course-nav-panel';
+    panel.id = 'course-mobile-navigation';
+    panel.append(gradePicker, resources);
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'mobile-nav-toggle';
+    toggle.setAttribute('aria-label', 'Open grade and resource menu');
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    const icon = document.createElement('span');
+    icon.className = 'mobile-nav-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 3; index += 1) {
+      const line = document.createElement('span');
+      line.className = 'mobile-nav-line';
+      icon.append(line);
+    }
+    toggle.append(icon);
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      sidebar.classList.toggle('mobile-nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close grade and resource menu' : 'Open grade and resource menu');
+    });
+    sidebar.prepend(toggle);
+    sidebar.append(panel);
+    sidebar.dataset.mobileNavInstalled = 'true';
   }
 
   const observer = new MutationObserver(() => {
