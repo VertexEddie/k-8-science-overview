@@ -271,7 +271,6 @@
       sidebar.querySelector('.module-quarter-disclosures')?.closest('.course-nav-links')?.remove();
       sidebar.dataset.moduleJumpRemoved = 'true';
     }
-    installMobileCourseMenu(main);
     const masthead = content.querySelector(':scope > .masthead');
     const resources = masthead?.querySelector('.grade-resources');
     let filterMenu = masthead?.querySelector('.g6-filter-menu');
@@ -303,6 +302,7 @@
     }
     if (filterMenu && filterMenu.parentElement === masthead) filterMenu.remove();
     masthead?.remove();
+    installMobileCourseMenu(main);
   }
 
   const resourceLabels = { schedule: 'Development Schedule', pacing: 'Pacing Guide', directory: 'Schoology Directory', reteach: 'Reteach & Review' };
@@ -579,11 +579,11 @@
           gap: .65rem !important;
           padding: .75rem .8rem !important;
         }
-        .course-nav > .grade-picker {
+        .course-nav-panel .grade-picker {
           grid-column: 1 !important;
           grid-row: 1 !important;
         }
-        .course-nav > .grade-resources {
+        .course-nav-panel .grade-resources {
           grid-column: 2 !important;
           grid-row: 1 !important;
           display: grid !important;
@@ -592,7 +592,7 @@
           gap: .35rem !important;
           margin: 0 !important;
         }
-        .course-nav > .grade-resources a {
+        .course-nav-panel .grade-resources a {
           min-width: 0 !important;
           min-height: 2.1rem !important;
           padding: .4rem .45rem !important;
