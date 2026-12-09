@@ -265,8 +265,12 @@
     const content = main.querySelector('.map-content');
     if (!sidebar || !content) return;
     const isGrade6 = main.classList.contains('g6');
-    if (isGrade6) installGrade6Modules(main);
-    else installGrade7and8Modules(main);
+    if (sidebar.dataset.moduleJumpRemoved !== 'true') {
+      if (isGrade6) installGrade6Modules(main);
+      else installGrade7and8Modules(main);
+      sidebar.querySelector('.module-quarter-disclosures')?.closest('.course-nav-links')?.remove();
+      sidebar.dataset.moduleJumpRemoved = 'true';
+    }
     const masthead = content.querySelector(':scope > .masthead');
     const resources = masthead?.querySelector('.grade-resources');
     let filterMenu = masthead?.querySelector('.g6-filter-menu');
