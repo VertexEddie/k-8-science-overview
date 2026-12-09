@@ -565,7 +565,58 @@
     }));
   }
 
+  function installCompactCourseNavigation() {
+    if (document.getElementById('compact-course-navigation-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'compact-course-navigation-styles';
+    style.textContent = `
+      @media (max-width: 900px) {
+        .course-nav {
+          grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr) !important;
+          grid-template-rows: auto !important;
+          align-items: start !important;
+          gap: .65rem !important;
+          padding: .75rem .8rem !important;
+        }
+        .course-nav > .grade-picker {
+          grid-column: 1 !important;
+          grid-row: 1 !important;
+        }
+        .course-nav > .grade-resources {
+          grid-column: 2 !important;
+          grid-row: 1 !important;
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          align-content: start;
+          gap: .35rem !important;
+          margin: 0 !important;
+        }
+        .course-nav > .grade-resources a {
+          min-width: 0 !important;
+          min-height: 2.1rem !important;
+          padding: .4rem .45rem !important;
+          font-size: .72rem !important;
+        }
+      }
+      @media (max-width: 560px) {
+        .course-nav {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .course-nav > .grade-picker,
+        .course-nav > .grade-resources {
+          grid-column: 1 !important;
+          grid-row: auto !important;
+        }
+        .course-nav > .grade-resources {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+    `;
+    document.head.append(style);
+  }
+
   const observer = new MutationObserver(() => {
+    installCompactCourseNavigation();
     installCalendarMonths();
     installCourseLayouts();
     installIntegratedResourceLinks();
