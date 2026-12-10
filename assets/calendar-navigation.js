@@ -592,7 +592,7 @@
       '.course-layout .activity { padding: .22rem .18rem; gap: .12rem; font-size: .7rem; line-height: 1.12; }',
       '.course-layout .activity .material-symbols-outlined { font-size: 1.45rem; }',
       '@media (max-width: 760px) { .course-layout .module-block { padding: .55rem; } .course-layout .lesson { padding: .5rem; } }'
-    ].join('\\n');
+    ].join('');
     document.head.append(style);
   }
 
