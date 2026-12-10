@@ -575,26 +575,29 @@
   function installScheduleDefaults() {
     const main = document.querySelector('.all-schedule-layout');
     if (!main) return;
+    const clearDefaultGradeFocus = () => {
+      if (main.dataset.defaultGradeFocusApplied) main.dataset.defaultGradeFocusApplied = '';
+    };
     if (!window.location.hash.startsWith('#all-grades-calendar')) {
-      main.dataset.defaultGradeFocusApplied = '';
+      clearDefaultGradeFocus();
       return;
     }
     const route = readScheduleRoute();
     if (route.view !== 'schedule') {
-      main.dataset.defaultGradeFocusApplied = '';
+      clearDefaultGradeFocus();
       return;
     }
     const switcher = main.querySelector('.schedule-switcher');
     if (switcher) {
       const label = switcher.querySelector(':scope > span');
-      if (label) label.textContent = 'Calendar focus';
-      switcher.setAttribute('role', 'group');
-      switcher.setAttribute('aria-label', 'Calendar focus by grade');
+      if (label && label.textContent.trim() !== 'Calendar focus') label.textContent = 'Calendar focus';
+      if (switcher.getAttribute('role') !== 'group') switcher.setAttribute('role', 'group');
+      if (switcher.getAttribute('aria-label') !== 'Calendar focus by grade') switcher.setAttribute('aria-label', 'Calendar focus by grade');
       if (main.dataset.defaultGradeFocusApplied !== route.grade) {
         const gradeButton = [...switcher.querySelectorAll('button')].find(button => button.textContent.trim().toLowerCase() === 'grade ' + route.grade);
         if (!gradeButton) return;
-        if (gradeButton.getAttribute('aria-pressed') !== 'true') gradeButton.click();
         main.dataset.defaultGradeFocusApplied = route.grade;
+        if (gradeButton.getAttribute('aria-pressed') !== 'true') gradeButton.click();
       }
     }
     const calendar = main.querySelector('.schedule-days.real-calendar');
