@@ -572,6 +572,30 @@
     resourcePage.append(heading, frameWrap);
   }
 
+  function installCompactCourseDensityStyles() {
+    if (document.getElementById('compact-course-density-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'compact-course-density-styles';
+    style.textContent = [
+      '.course-layout .units-grid { gap: 1.25rem; }',
+      '.course-layout .module-block { margin-bottom: 1rem; padding: .7rem; border-left-width: 5px; box-shadow: 4px 4px #10243d38; }',
+      '.course-layout .module-label { margin: -.1rem 0 .55rem; padding: .22rem .5rem; }',
+      '.course-layout .module-block .unit + .unit { margin-top: .85rem; }',
+      '.course-layout .unit { padding: .2rem .35rem .4rem; }',
+      '.course-layout .unit h2 { margin-bottom: .5rem; padding: .34rem .65rem; box-shadow: 4px 4px #10243d; font-size: clamp(1rem, 2vw, 1.35rem); }',
+      '.course-layout .lesson { margin: .55rem 0; padding: .6rem; border-width: 1px; box-shadow: 4px 4px #10243d; }',
+      '.course-layout .lesson-heading { gap: .55rem; padding-bottom: .45rem; }',
+      '.course-layout .lesson-heading > a { font-size: clamp(.96rem, 1.8vw, 1.2rem); line-height: 1.18; }',
+      '.course-layout .lanes { gap: .42rem; }',
+      '.course-layout .lane { gap: .55rem; }',
+      '.course-layout .lane-name { padding: .32rem .45rem; font-size: .76rem; }',
+      '.course-layout .activity { padding: .22rem .18rem; gap: .12rem; font-size: .7rem; line-height: 1.12; }',
+      '.course-layout .activity .material-symbols-outlined { font-size: 1.45rem; }',
+      '@media (max-width: 760px) { .course-layout .module-block { padding: .55rem; } .course-layout .lesson { padding: .5rem; } }'
+    ].join('\\n');
+    document.head.append(style);
+  }
+
   function installScheduleDefaults() {
     const main = document.querySelector('.all-schedule-layout');
     if (!main) return;
@@ -821,6 +845,7 @@
 
   const observer = new MutationObserver(() => {
     installCompactCourseNavigation();
+    installCompactCourseDensityStyles();
     installCalendarMonths();
     installCourseLayouts();
     installIntegratedResourceLinks();
@@ -828,6 +853,7 @@
     installScheduleDefaults();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
+  installCompactCourseDensityStyles();
   installCalendarMonths();
   installCourseLayouts();
   installIntegratedResourceLinks();
