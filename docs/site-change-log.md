@@ -1,5 +1,12 @@
 # Site change log
 
+## Grade 6–8 banner and background consistency — 2026-12-17
+
+- Matched the Grade 6 Quarter 1 hero frame, responsive layout, and image crop to the shared quarter banners used across Grades 6–8.
+- Added the same warm, translucent wash and faint field-notes texture behind all Grade 6–8 course-map cards. The quarter illustrations remain underneath, and the opaque card surfaces keep the activity text clear.
+- Scope: Grade 6–8 course maps only. No course titles, links, schedule, K–5 planning, or Schoology content changed.
+- Rollback point: main commit immediately before this update (unknown).
+
 ## Grade 6 Quarter 1 design rollout — 2026-12-17
 
 ### Visual QA follow-up
