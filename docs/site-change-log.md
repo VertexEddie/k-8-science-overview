@@ -10,3 +10,12 @@
 - Added a solar-system hero image and clearer quarter context, tightened the student/teacher support cards, separated Lab Safety (Modules 1–2) from Unit 1 (Modules 3–8), and arranged the existing module activities as readable cards.
 - The enhancement is scoped to the existing Grade 6 Quarter 1 page. Existing Schoology links, module order, activity titles, filters, navigation, and source data remain in place.
 - Rollback point: the parent commit immediately before this rollout is `b7b0f5a5d946dbee7a41725565daab393841f705` on `main`. Revert the rollout commit to restore the prior site.
+
+
+## Grades 6–8 course map visual rollout — 2026-12-17
+
+- Extended the quarter hero and module-card treatment to Grade 6 Quarters 2–4 and all four quarters in Grades 7 and 8. Grade 6 Quarter 1 keeps its approved design.
+- Added concise quarter context and existing topic-specific watercolor artwork for each quarter. Used the existing Schoology course-map modules and materials as rendered; no titles, order, links, filters, or course data were changed.
+- Reworked module and activity surfaces into compact, responsive cards with clear labels, readable left-aligned activity links, and hidden flow arrows. Kept filter states visible/hidden behavior intact and added responsive layouts for narrow viewports.
+- Scope excludes Grade 6 Quarter 1, the K–5 planning view, the Development Schedule, and all Schoology content.
+- Rollback point: commit `38865d110796593324669e840026a679edf5cabc` on `main`, immediately before this rollout. Reverting the rollout commits restores the prior site.
