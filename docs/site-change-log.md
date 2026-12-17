@@ -19,3 +19,11 @@
 - Reworked module and activity surfaces into compact, responsive cards with clear labels, readable left-aligned activity links, and hidden flow arrows. Kept filter states visible/hidden behavior intact and added responsive layouts for narrow viewports.
 - Scope excludes Grade 6 Quarter 1, the K–5 planning view, the Development Schedule, and all Schoology content.
 - Rollback point: commit `38865d110796593324669e840026a679edf5cabc` on `main`, immediately before this rollout. Reverting the rollout commits restores the prior site.
+
+
+## Grade 8 selector correction — 2026-12-17
+
+- Fixed the Grade 8 root selector in the shared visual layer. The live Grade 8 container uses `id="g8"` and `class="course-layout"`; the earlier selector also required a `.g8` class that the page does not have.
+- This correction enables the same quarter summaries and responsive module/activity cards across Grade 8, without changing its course content or links.
+- Grades 6–7, Grade 6 Quarter 1, K–5 planning, the Development Schedule, and Schoology remain outside the correction.
+- Rollback point: `24b6aa3cec126ba6f1fb833aa646b9a0c8e8ded4` on `main`.
