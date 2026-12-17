@@ -394,15 +394,15 @@
 }
 
 /* Shared hero frame and background treatment across Grades 6–8. */
-:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter[data-course-design="course-map-v1"] {
+:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter {
   background-color: #f5f2e9 !important;
 }
-:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter[data-course-design="course-map-v1"]::before {
+:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter::before {
   opacity: .82 !important;
   background: #fffdf7 !important;
   mix-blend-mode: normal !important;
 }
-:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter[data-course-design="course-map-v1"]::after {
+:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter::after {
   content: "";
   position: absolute;
   inset: 0;
