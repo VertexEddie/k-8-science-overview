@@ -1,0 +1,128 @@
+/* Responsive polish for the Grade 6–8 course maps and development schedule. */
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .course-support {
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .support-card {
+  padding: .6rem .7rem !important;
+  border: 1px solid #c9d3dc !important;
+  border-radius: .5rem !important;
+  box-shadow: 0 2px 8px rgba(16, 36, 61, .1) !important;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .module-block {
+  margin-bottom: .85rem !important;
+  padding: .6rem !important;
+  border: 1px solid #c9d3dc !important;
+  border-left: 4px solid #ffd05b !important;
+  border-radius: .5rem !important;
+  background-color: rgba(255, 253, 246, .88) !important;
+  box-shadow: 0 2px 8px rgba(16, 36, 61, .1) !important;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .module-label {
+  margin-bottom: .45rem !important;
+  border-radius: .25rem;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .unit h2 {
+  border: 1px solid #d5dee5;
+  border-radius: .3rem;
+  box-shadow: 0 1px 5px rgba(16, 36, 61, .12) !important;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .lesson {
+  margin: .45rem 0 !important;
+  padding: .5rem !important;
+  border: 1px solid #d1dbe3 !important;
+  border-radius: .5rem !important;
+  background: rgba(255, 253, 246, .97) !important;
+  box-shadow: 0 1px 5px rgba(16, 36, 61, .09) !important;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .lesson-heading {
+  padding-bottom: .5rem;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .activity,
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .g6-step > a {
+  font-size: .71rem;
+  line-height: 1.16;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .module-statuses span {
+  padding: .12rem .34rem;
+  border: 1px solid rgba(16, 36, 61, .08);
+  font-size: .61rem;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .module-statuses .refreshed {
+  color: #35624d;
+  background: #e7f2eb;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .module-statuses .copy-edit {
+  color: #665922;
+  background: #f7f1d8;
+}
+.course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .module-statuses .pending {
+  color: #5c526b;
+  background: #eeeaf3;
+}
+
+/* Show grade context when the full navigation collapses to its menu button. */
+@media (max-width: 900px) {
+  .course-layout.g6:not(.all-schedule-layout) .course-nav .mobile-nav-toggle,
+  .course-layout.g7:not(.all-schedule-layout) .course-nav .mobile-nav-toggle,
+  .course-layout.g8:not(.all-schedule-layout) .course-nav .mobile-nav-toggle {
+    align-self: stretch !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 2.7rem;
+    padding-inline: .8rem;
+  }
+  .course-layout.g6:not(.all-schedule-layout) .course-nav .mobile-nav-toggle::before {
+    content: "Grade 6 Science";
+  }
+  .course-layout.g7:not(.all-schedule-layout) .course-nav .mobile-nav-toggle::before {
+    content: "Grade 7 Science";
+  }
+  .course-layout.g8:not(.all-schedule-layout) .course-nav .mobile-nav-toggle::before {
+    content: "Grade 8 Science";
+  }
+  .course-layout:is(.g6,.g7,.g8):not(.all-schedule-layout) .course-nav .mobile-nav-toggle::before {
+    color: #fffdf6;
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+}
+
+/* At narrow widths, use the readable chronological schedule list by default. */
+.all-schedule-layout:not(.schedule-list-mode) .schedule-status-row .selected-day-status {
+  display: none !important;
+}
+.all-schedule-layout .schedule-day.is-past {
+  position: relative;
+}
+.all-schedule-layout .schedule-day.is-past::after {
+  top: .16rem;
+  right: .24rem;
+  left: auto;
+  width: auto;
+  border: 0 !important;
+  color: #687b8d;
+  background: transparent;
+  content: "×";
+  font-size: .76rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  transform: none;
+}
+@media (max-width: 900px) {
+  .all-schedule-layout .schedule-status-row {
+    gap: .4rem;
+  }
+  .all-schedule-layout .schedule-status-row .today-tracker {
+    min-width: 0;
+  }
+  .all-schedule-layout.schedule-list-mode .completion-list {
+    margin-top: .75rem;
+  }
+  .all-schedule-layout.schedule-list-mode .completion-list .completion-row {
+    min-height: 3.2rem;
+    padding: .6rem .7rem;
+  }
+}
