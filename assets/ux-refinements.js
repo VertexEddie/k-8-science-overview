@@ -7,7 +7,7 @@
   function updateContextLabels() {
     document.querySelectorAll(".course-layout:not(.all-schedule-layout)").forEach(main => {
       const gradeClass = [...main.classList].find(name => /^g[678]$/.test(name));
-      const grade = gradeClass?.slice(1);
+      const grade = gradeClass?.slice(1) || (main.id === "g8" ? "8" : null);
       const toggle = main.querySelector(".course-nav .mobile-nav-toggle");
       if (grade && toggle) {
         const verb = toggle.getAttribute("aria-expanded") === "true" ? "Close" : "Open";

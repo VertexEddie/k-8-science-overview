@@ -126,3 +126,22 @@
     padding: .6rem .7rem;
   }
 }
+
+/* Grade 8 uses #g8 as its root instead of a .g8 class. Keep its
+   grade context visible in the compact navigation just like Grades 6–7. */
+@media (max-width: 900px) {
+  #g8:not(.all-schedule-layout) .course-nav .mobile-nav-toggle {
+    align-self: stretch !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 2.7rem;
+    padding-inline: .8rem;
+  }
+  #g8:not(.all-schedule-layout) .course-nav .mobile-nav-toggle::before {
+    content: "Grade 8 Science";
+    color: #fffdf6;
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+}
