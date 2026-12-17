@@ -1,36 +1,31 @@
-/* Final card-surface refinement for the rendered course map roots. The navigation
-   helper adds its density rules after the main stylesheet, so these scoped,
-   important overrides keep the course cards calm without removing unit artwork. */
-:is(#g6top, #g7top, #g8top) .module-block {
-  margin-bottom: .9rem !important;
+/* Quiet Grade 6–8 module cards. Grade 6 and 7 render custom
+   gN-lesson articles rather than the shared .lesson class. */
+#g6top article.g6-lesson,
+#g7top article.g7-lesson,
+#g8 article.lesson {
+  margin: .5rem 0 !important;
   padding: .65rem !important;
-  border: 1px solid #c9d3dc !important;
-  border-left: 4px solid #ffd05b !important;
-  border-radius: .55rem !important;
-  background-color: rgba(255, 253, 246, .9) !important;
-  box-shadow: 0 2px 8px rgba(16, 36, 61, .12) !important;
+  border: 1px solid #cbd5dc !important;
+  border-left: 3px solid #e5bb4c !important;
+  border-radius: .6rem !important;
+  background-color: rgba(255, 253, 246, .96) !important;
+  box-shadow: 0 2px 7px rgba(16, 36, 61, .1) !important;
 }
-:is(#g6top, #g7top, #g8top) .module-block .unit + .unit {
-  margin-top: .75rem !important;
-}
-:is(#g6top, #g7top, #g8top) .unit h2 {
-  padding: .35rem .6rem !important;
-  border: 1px solid #d5dee5 !important;
-  border-radius: .35rem !important;
-  box-shadow: none !important;
-}
-:is(#g6top, #g7top, #g8top) .lesson {
-  margin: .45rem 0 !important;
-  padding: .5rem !important;
-  border: 1px solid #d1dbe3 !important;
-  border-radius: .5rem !important;
-  background-color: rgba(255, 253, 246, .97) !important;
-  box-shadow: 0 1px 5px rgba(16, 36, 61, .1) !important;
-}
-:is(#g6top, #g7top, #g8top) .lesson-heading {
+#g6top article.g6-lesson .g6-lesson-title,
+#g7top article.g7-lesson .g7-lesson-title,
+#g8 article.lesson .lesson-heading {
   padding-bottom: .4rem !important;
 }
-:is(#g6top, #g7top, #g8top) .module-label {
-  margin-bottom: .45rem !important;
-  border-radius: .25rem !important;
+#g6top article.g6-lesson .g6-steps,
+#g7top article.g7-lesson .g7-steps,
+#g8 article.lesson .steps {
+  gap: .28rem !important;
+}
+@media (max-width: 900px) {
+  #g6top article.g6-lesson,
+  #g7top article.g7-lesson,
+  #g8 article.lesson {
+    margin: .42rem 0 !important;
+    padding: .52rem !important;
+  }
 }
