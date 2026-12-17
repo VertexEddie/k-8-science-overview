@@ -89,7 +89,7 @@
   }
 
   function enhance() {
-    document.querySelectorAll("#g6top.course-layout.g6:not(.all-schedule-layout) .quarter, #g7top.course-layout.g7:not(.all-schedule-layout) .quarter, #g8.course-layout.g8:not(.all-schedule-layout) .quarter").forEach(decorateQuarter);
+    document.querySelectorAll("#g6top.course-layout.g6:not(.all-schedule-layout) .quarter, #g7top.course-layout.g7:not(.all-schedule-layout) .quarter, #g8.course-layout:not(.all-schedule-layout) .quarter").forEach(decorateQuarter);
   }
 
   function start() {
