@@ -392,3 +392,61 @@
     transition: none;
   }
 }
+
+/* Shared hero frame and background treatment across Grades 6–8. */
+:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter[data-course-design="course-map-v1"] {
+  background-color: #f5f2e9 !important;
+}
+:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter[data-course-design="course-map-v1"]::before {
+  opacity: .82 !important;
+  background: #fffdf7 !important;
+  mix-blend-mode: normal !important;
+}
+:is(#g6top.course-layout.g6:not(.all-schedule-layout), #g7top.course-layout.g7:not(.all-schedule-layout), #g8.course-layout:not(.all-schedule-layout)) .quarter[data-course-design="course-map-v1"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .06;
+  background: url("/k-8-science-overview/assets/science-field-notes-texture.png") center / cover;
+  pointer-events: none;
+}
+
+/* Grade 6 Q1 used a separate hero, which made its art frame wider and taller
+   than the shared Grade 6–8 frame. Match its geometry and crop behavior. */
+#g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"] .sheet > header.q1-design-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 32%);
+  gap: clamp(.8rem, 2vw, 1.7rem);
+  min-height: 0;
+  padding: clamp(.9rem, 1.8vw, 1.45rem);
+  border-color: #cbd7e1;
+  border-radius: .9rem;
+  background: linear-gradient(112deg, #fffdf8 0%, #faf8f1 58%, #edf3f8 100%);
+  box-shadow: 0 6px 20px rgba(16, 39, 70, .08);
+}
+#g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"] .q1-hero-art {
+  aspect-ratio: 2.55 / 1;
+  min-height: 0;
+  border: 1px solid rgba(26, 54, 88, .2);
+  border-radius: .72rem;
+  background: #f1f4f4;
+  box-shadow: 0 5px 14px rgba(9, 28, 54, .11);
+}
+#g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"] .q1-hero-art img {
+  object-fit: cover;
+  object-position: center 58%;
+}
+@media (max-width: 900px) {
+  #g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"] .sheet > header.q1-design-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  #g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"] .q1-hero-art {
+    aspect-ratio: 3.4 / 1;
+  }
+}
+@media (max-width: 640px) {
+  #g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"] .q1-hero-art {
+    aspect-ratio: 3.4 / 1;
+  }
+}
