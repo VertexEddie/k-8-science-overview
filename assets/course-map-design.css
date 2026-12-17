@@ -450,3 +450,24 @@
     aspect-ratio: 3.4 / 1;
   }
 }
+
+/* Grade 6 Quarter 1 has its own wrapper, so give it the shared backdrop wash explicitly. */
+#g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .82 !important;
+  background: #fffdf7 !important;
+  mix-blend-mode: normal !important;
+  pointer-events: none;
+}
+#g6top.course-layout.g6:not(.all-schedule-layout) #g6q1[data-q1-design="solar-system-v1"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .06;
+  background: url("/k-8-science-overview/assets/science-field-notes-texture.png") center / cover;
+  pointer-events: none;
+}
