@@ -1,0 +1,36 @@
+/* Final card-surface refinement for the rendered course map roots. The navigation
+   helper adds its density rules after the main stylesheet, so these scoped,
+   important overrides keep the course cards calm without removing unit artwork. */
+:is(#g6top, #g7top, #g8top) .module-block {
+  margin-bottom: .9rem !important;
+  padding: .65rem !important;
+  border: 1px solid #c9d3dc !important;
+  border-left: 4px solid #ffd05b !important;
+  border-radius: .55rem !important;
+  background-color: rgba(255, 253, 246, .9) !important;
+  box-shadow: 0 2px 8px rgba(16, 36, 61, .12) !important;
+}
+:is(#g6top, #g7top, #g8top) .module-block .unit + .unit {
+  margin-top: .75rem !important;
+}
+:is(#g6top, #g7top, #g8top) .unit h2 {
+  padding: .35rem .6rem !important;
+  border: 1px solid #d5dee5 !important;
+  border-radius: .35rem !important;
+  box-shadow: none !important;
+}
+:is(#g6top, #g7top, #g8top) .lesson {
+  margin: .45rem 0 !important;
+  padding: .5rem !important;
+  border: 1px solid #d1dbe3 !important;
+  border-radius: .5rem !important;
+  background-color: rgba(255, 253, 246, .97) !important;
+  box-shadow: 0 1px 5px rgba(16, 36, 61, .1) !important;
+}
+:is(#g6top, #g7top, #g8top) .lesson-heading {
+  padding-bottom: .4rem !important;
+}
+:is(#g6top, #g7top, #g8top) .module-label {
+  margin-bottom: .45rem !important;
+  border-radius: .25rem !important;
+}
